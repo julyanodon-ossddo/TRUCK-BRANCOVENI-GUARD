@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TRUCK BRÂNCOVENI GUARD — ADAS REAL</title>
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #0a0d12; color: #fff; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+    #viewport { position: relative; flex: 1; width: 100%; background: #000; overflow: hidden; }
+    video, canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hud-top {
+      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(10, 15, 25, 0.75); backdrop-filter: blur(8px);
+      padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(0, 212, 255, 0.3);
+    }
+    .brand { font-weight: 800; font-size: 14px; letter-spacing: 0.5px; color: #00d4ff; }
+    .status { font-size: 12px; color: #00ff88; font-weight: 600; }
+    .hud-widgets {
+      position: absolute; bottom: 85px; left: 12px; right: 12px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+    }
+    .speed-box {
+      background: rgba(10, 15, 25, 0.85); border: 2px solid #00d4ff;
+      border-radius: 14px; padding: 10px 16px; text-align: center; min-width: 95px;
+    }
+    .speed-val { font-size: 32px; font-weight: 900; line-height: 1; color: #fff; }
+    .speed-unit { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .sign-alert {
+      background: rgba(220, 38, 38, 0.9); border: 2px solid #fff;
+      border-radius: 14px; padding: 10px 16px; max-width: 65%;
+      display: none; animation: pulse 1s infinite;
+    }
+    .sign-alert.active { display: block; }
+    .sign-title { font-size: 11px; text-transform: uppercase; opacity: 0.9; }
+    .sign-name { font-size: 16px; font-weight: 800; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+    .controls {
+      height: 72px; background: #0f172a; border-top: 1px solid #1e293b;
+      display: flex; gap: 10px; padding: 12px; z-index: 20;
+    }
+    button { flex: 1; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    #btnStart { background: #00d4ff; color: #000; }
+    #btnStart:disabled { background: #334155; color: #94a3b8; }
+    #btnVoice { background: #1e293b; color: #fff; border: 1px solid #334155; }
+    #btnVoice.on { background: #059669; border-color: #10b981; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+    <div class="hud-top">
+      <div>
+        <div class="brand">TRUCK BRÂNCOVENI GUARD</div>
+        <div class="status" id="aiStatus">Se încarcă motorul AI...</div>
+      </div>
+      <div style="text-align:right; font-size:12px;">
+        <div id="fps">0 FPS</div>
+        <div id="objCount" style="color:#94a3b8;">0 obiecte</div>
+      </div>
+    </div>
+    <div class="hud-widgets">
+      <div class="speed-box">
+        <div class="speed-val" id="speed">0</div>
+        <div class="speed-unit">KM/H GPS</div>
+      </div>
+      <div class="sign-alert" id="alertBox">
+        <div class="sign-title">Detectat în trafic</div>
+        <div class="sign-name" id="alertText">--</div>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="btnStart" disabled>PORNEȘTE CAMERA & AI</button>
+    <button id="btnVoice" class="on">VOCE: PORNITĂ</button>
+  </div>
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const aiStatus = document.getElementById('aiStatus');
+    const btnStart = document.getElementById('btnStart');
+    const btnVoice = document.getElementById('btnVoice');
+    const alertBox = document.getElementById('alertBox');
+    const alertText = document.getElementById('alertText');
+    const speedEl = document.getElementById('speed');
+    const fpsEl = document.getElementById('fps');
+    const objCountEl = document.getElementById('objCount');
+
+    let model = null;
+    let isRunning = false;
+    let voiceEnabled = true;
+    let lastSpoken = "";
+    let lastSpokenTime = 0;
+
+    const trafficLabels = {
+      'stop sign': 'INDICATOR STOP',
+      'traffic light': 'SEMAFOR',
+      'car': 'Autoturism',
+      'truck': 'Camion / TIR',
+      'bus': 'Autobuz',
+      'person': 'PIETON PE CAROSABIL',
+      'bicycle': 'Biciclist',
+      'motorcycle': 'Motocicletă'
+    };
+
+    async function loadAI() {
+      try {
+        model = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
+        aiStatus.innerText = "AI Pregătit (Apasă Start)";
+        btnStart.disabled = false;
+      } catch (e) {
+        aiStatus.innerText = "Eroare încărcare AI: " + e.message;
+        aiStatus.style.color = "#ef4444";
+      }
+    }
+
+    function speakAlert(text) {
+      if (!voiceEnabled) return;
+      const now = Date.now();
+      if (text === lastSpoken && now - lastSpokenTime < 5000) return;
+      lastSpoken = text;
+      lastSpokenTime = now;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ro-RO';
+      utter.rate = 1.1;
+      window.speechSynthesis.speak(utter);
+    }
+
+    btnStart.addEventListener('click', async () => {
+      if (isRunning) return;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { exact: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        }).catch(() => navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }));
+
+        video.srcObject = stream;
+        video.onloadedmetadata = () => {
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          isRunning = true;
+          btnStart.innerText = "SISTEM ACTIV";
+          btnStart.disabled = true;
+          aiStatus.innerText = "Scanare trafic în timp real...";
+          startGPS();
+          detectFrame();
+        };
+      } catch (err) {
+        alert("Nu s-a putut accesa camera. Asigură-te că pagina rulează pe HTTPS și ai acordat permisiunea!");
+      }
+    });
+
+    btnVoice.addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      btnVoice.innerText = voiceEnabled ? "VOCE: PORNITĂ" : "VOCE: OPRITĂ";
+      btnVoice.classList.toggle('on', voiceEnabled);
+    });
+
+    function startGPS() {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.watchPosition(pos => {
+          const spd = pos.coords.speed;
+          speedEl.innerText = spd ? Math.round(spd * 3.6) : 0;
+        }, err => console.warn("GPS:", err), { enableHighAccuracy: true });
+      }
+    }
+
+    let lastTime = performance.now();
+    async function detectFrame() {
+      if (!isRunning) return;
+      const predictions = await model.detect(video);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let activeAlert = null;
+      let count = 0;
+
+      predictions.forEach(pred => {
+        if (pred.score < 0.55) return;
+        const labelRo = trafficLabels[pred.class];
+        if (!labelRo) return;
+
+        count++;
+        const [x, y, w, h] = pred.bbox;
+        const isPriority = ['stop sign', 'traffic light', 'person'].includes(pred.class);
+
+        ctx.strokeStyle = isPriority ? '#ef4444' : '#00d4ff';
+        ctx.lineWidth = isPriority ? 4 : 2;
+        ctx.strokeRect(x, y, w, h);
+
+        ctx.fillStyle = isPriority ? '#ef4444' : '#00d4ff';
+        const text = `${labelRo} ${Math.round(pred.score * 100)}%`;
+        ctx.font = 'bold 16px sans-serif';
+        const textWidth = ctx.measureText(text).width;
+        ctx.fillRect(x, y - 24, textWidth + 10, 24);
+
+        ctx.fillStyle = isPriority ? '#fff' : '#000';
+        ctx.fillText(text, x + 5, y - 7);
+
+        if (isPriority) activeAlert = labelRo;
+      });
+
+      if (activeAlert) {
+        alertText.innerText = activeAlert;
+        alertBox.classList.add('active');
+        speakAlert("Atenție! " + activeAlert);
+      } else {
+        alertBox.classList.remove('active');
+      }
+
+      const now = performance.now();
+      fpsEl.innerText = Math.round(1000 / (now - lastTime)) + " FPS";
+      lastTime = now;
+      objCountEl.innerText = count + " obiecte";
+
+      requestAnimationFrame(detectFrame);
+    }
+
+    loadAI();
+  </script>
+</body>
+</html>
