@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=01. Truck Brancoveni Guard - License Studio
+Comment=Generator Profesional de Licente - CEO Julyano Don
+Exec=python3 "/home/i/Desktop/DEPOZIT_MASTER_TRUCK_BRANCOVENI/02_LICENSE_STUDIO_CEO_JULYANO_DON/02_TRUCK_GUARD_LICENSE_STUDIO.py"
+Icon=dialog-password
+Terminal=false
+Categories=System;Security;Utility;

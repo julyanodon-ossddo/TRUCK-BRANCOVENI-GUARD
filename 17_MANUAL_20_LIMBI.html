@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>TRUCK BRÂNCOVENI GUARD V20.0 — MANUAL DE FOLOSIRE ÎN 20 DE LIMBI</title>
+<style>
+  body { background:#03050a; color:#f8fafc; font-family:Arial,sans-serif; margin:0; padding:20px; }
+  .wrap { max-width:1050px; margin:auto; background:#0a0f1d; border:2px solid #fbbf24; border-radius:18px; padding:24px; }
+  .top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1e293b; padding-bottom:14px; }
+  h1 { color:#fbbf24; margin:0; font-size:22px; }
+  .langs { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0; }
+  .lbtn { background:#0f172a; color:#38bdf8; border:1px solid #334155; padding:7px 11px; border-radius:8px; cursor:pointer; font-weight:bold; font-size:12px; }
+  .lbtn.active, .lbtn:hover { background:#fbbf24; color:#03050a; border-color:#fbbf24; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .card { background:#111827; border-left:4px solid #38bdf8; border-radius:10px; padding:15px; }
+  .card h3 { color:#fbbf24; margin:0 0 8px 0; font-size:15px; }
+  .card p { color:#e2e8f0; margin:0; font-size:13.5px; line-height:1.55; }
+  .foot { margin-top:20px; padding-top:12px; border-top:1px solid #1e293b; display:flex; justify-content:space-between; color:#38bdf8; font-size:12px; }
+  .btn-print { background:#15803d; color:white; border:none; padding:9px 16px; border-radius:8px; font-weight:bold; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="m_title">🚛 TRUCK BRÂNCOVENI GUARD V20.0 — GHID DE FOLOSIRE</h1>
+      <div style="color:#38bdf8;font-size:12px;margin-top:4px;">PANORAMIC AEROSPACE COCKPIT • 1.000 ROBOȚI AI • CEO JULYANO DON</div>
+    </div>
+    <button class="btn-print" onclick="window.print()">🖨️ SALVEAZĂ PDF / TIPĂREȘTE</button>
+  </div>
+
+  <div class="langs" id="lang_bar"></div>
+
+  <div class="grid">
+    <div class="card"><h3 id="h1"></h3><p id="p1"></p></div>
+    <div class="card"><h3 id="h2"></h3><p id="p2"></p></div>
+    <div class="card"><h3 id="h3"></h3><p id="p3"></p></div>
+    <div class="card"><h3 id="h4"></h3><p id="p4"></p></div>
+    <div class="card"><h3 id="h5"></h3><p id="p5"></p></div>
+    <div class="card"><h3 id="h6"></h3><p id="p6"></p></div>
+  </div>
+
+  <div class="foot">
+    <span><b>Autoritate Oficială:</b> CEO JULYANO DON • Str. Mihai Viteazu nr. 22, Ociogi, Brâncoveni, Olt</span>
+    <span><b>Tel:</b> +40 765 706 618 | <b>Email:</b> julyanodon@gmail.com</span>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  RO: ["GHID OFICIAL DE FOLOSIRE (ROMÂNĂ)",
+       "1. Pornire Sistem & Voce HD", "Apăsați butonul limbii dorite din bara superioară a Cockpit-ului. Pentru redare vocală, deschideți panoul audio și apăsați o dată 'Pornește Difuzoarele Vocale'.",
+       "2. Detecție Semne la 200m", "Scannerul optic detectează indicatoarele (viteză, poduri 3.9m, tonaj 7.5t, curbe) de la 200 metri și emite avertizare vizuală și vocală.",
+       "3. Satelit GNSS & Tunel Offline", "Modulul 20 conectează GPS, GALILEO și GLONASS. La intrarea în tuneluri fără semnal, comută automat pe navigație inerțială offline.",
+       "4. Radare, Camere & Cântar ISCTR", "Modulul 19 avertizează din timp asupra radarelor fixe/mobile, camerelor de rovinietă, cititoarelor tahograf DSRC și cântarelor ISCTR.",
+       "5. Tahograf CE & Portal Control", "Modulele 10, 11 și 16 calculează timpii de condus (4h30 / pauză 45m), gestiunea CMR și afișează dosarul digital pentru Poliție/ISCTR.",
+       "6. Suport & Licențiere B2B", "Toate drepturile aparțin CEO Julyano Don (+40 765 706 618 | julyanodon@gmail.com). Folosiți butoanele 01-20 din consola de jos."],
+  EN: ["OFFICIAL USER MANUAL (ENGLISH)",
+       "1. System Startup & HD Voice", "Select your preferred language button on the top bar. Click 'Enable Voice Speakers' once to activate multilingual voice alerts.",
+       "2. 200m Traffic Sign Detection", "The optical AI scanner detects speed limits, low bridges (3.9m), weight limits, and sharp curves 200 meters ahead with voice alerts.",
+       "3. GNSS Satellite & Offline Tunnel", "Module 20 locks onto GPS, GALILEO, and GLONASS. Inside tunnels, it automatically switches to inertial offline dead-reckoning.",
+       "4. Speed Cameras & Weigh Stations", "Module 19 alerts drivers ahead of fixed/mobile radars, vignette cameras, DSRC tachograph readers, and ISCTR weigh stations.",
+       "5. Tachograph & Control Portal", "Modules 10, 11, and 16 track driving hours (EU Reg. 561/2006), e-CMR freight bills, and digital inspection files.",
+       "6. Official Support & Licensing", "Licensed by CEO Julyano Don (+40 765 706 618 | julyanodon@gmail.com). Access all 20 modules from the bottom console."],
+  DE: ["OFFIZIELLE BEDIENUNGSANLEITUNG (DEUTSCH)",
+       "1. Systemstart & HD-Sprachausgabe", "Wählen Sie oben Ihre Sprache aus und aktivieren Sie die Lautsprecher für mehrsprachige Sprachwarnungen in der Kabine.",
+       "2. 200m Verkehrszeichen-Erkennung", "Der optische Scanner erkennt Tempolimits, niedrige Brücken (3,9m) und Gewichtsbeschränkungen 200 Meter im Voraus.",
+       "3. GNSS-Satellit & Tunnel-Offline", "Modul 20 nutzt GPS, GALILEO und GLONASS und schaltet in Tunneln automatisch auf Offline-Trägheitsnavigation um.",
+       "4. Blitzer, Kameras & Wiegestationen", "Modul 19 warnt rechtzeitig vor Radarfallen, Mautkameras, DSRC-Tachographenlesern und Gewichtskontrollen.",
+       "5. Digitaler Tachograph & Kontrolle", "Module 10, 11 und 16 überwachen Lenkzeiten (EG 561/2006), CMR-Frachtbriefe und digitale Kontrolldokumente.",
+       "6. Support & B2B-Lizenzierung", "Alle Rechte bei CEO Julyano Don (+40 765 706 618 | julyanodon@gmail.com)."],
+  FR: ["MANUEL D'UTILISATION OFFICIEL (FRANÇAIS)",
+       "1. Démarrage & Voix HD", "Choisissez votre langue dans la barre supérieure et activez les haut-parleurs vocaux pour les alertes en cabine.",
+       "2. Détection Panneaux à 200m", "Le scanner optique détecte les limitations de vitesse, ponts bas (3,9m) et tonnage à 200 mètres avec alerte vocale.",
+       "3. Satellite GNSS & Mode Tunnel", "Le module 20 combine GPS, GALILEO et GLONASS avec basculement automatique hors ligne dans les tunnels.",
+       "4. Radars, Caméras & Pesage", "Le module 19 signale les radars fixes/mobiles, caméras vignette, lecteurs DSRC et stations de pesage.",
+       "5. Tachygraphe CE & Contrôle", "Les modules 10, 11 et 16 gèrent les temps de conduite, lettres CMR et le dossier numérique pour les autorités.",
+       "6. Support & Licence B2B", "Propriété de CEO Julyano Don (+40 765 706 618 | julyanodon@gmail.com)."],
+  IT: ["MANUALE D'USO UFFICIALE (ITALIANO)",
+       "1. Avvio Sistema & Voce HD", "Seleziona la tua lingua nella barra superiore e attiva gli altoparlanti vocali per gli avvisi in cabina.",
+       "2. Rilevamento Segnali a 200m", "Lo scanner ottico rileva limiti di velocità, ponti bassi (3,9m) e tonnellaggio a 200 metri con avviso vocale.",
+       "3. Satellite GNSS & Galleria Offline", "Il modulo 20 utilizza GPS, GALILEO e GLONASS con navigazione inerziale automatica in galleria.",
+       "4. Autovelox, Telecamere & Pese", "Il modulo 19 avvisa in anticipo su autovelox, lettori tachigrafo DSRC e controlli peso.",
+       "5. Tachigrafo CE & Controlli", "I moduli 10, 11 e 16 gestiscono tempi di guida, CMR e documenti digitali per le autorità.",
+       "6. Supporto & Licenza B2B", "Tutti i diritti riservati a CEO Julyano Don (+40 765 706 618 | julyanodon@gmail.com)."],
+  ES: ["MANUAL DE USO OFICIAL (ESPAÑOL)",
+       "1. Inicio y Voz HD", "Seleccione su idioma en la barra superior y active los altavoces vocales para alertas en cabina.",
+       "2. Detección de Señales a 200m", "El escáner óptico detecta límites de velocidad, puentes bajos (3,9m) y tonelaje a 200 metros.",
+       "3. Satélite GNSS y Túnel Offline", "El módulo 20 conecta GPS, GALILEO y GLONASS con navegación inercial automática en túneles.",
+       "4. Radares, Cámaras y Básculas", "El módulo 19 alerta sobre radares fijos/móviles, lectores DSRC y controles de peso.",
+       "5. Tacógrafo CE y Control", "Los módulos 10, 11 y 16 controlan tiempos de conducción, CMR y documentación digital.",
+       "6. Soporte y Licencia B2B", "Propiedad de CEO Julyano Don (+40 765 706 618 | julyanodon@gmail.com)."]
+};
+
+const ALL_20 = [
+  ["RO","Română"],["EN","English"],["DE","Deutsch"],["FR","Français"],["IT","Italiano"],
+  ["ES","Español"],["HU","Magyar"],["BG","Български"],["TR","Türkçe"],["PL","Polski"],
+  ["NL","Nederlands"],["CS","Čeština"],["SK","Slovenčina"],["SR","Srpski"],["EL","Ελληνικά"],
+  ["UK","Українська"],["RU","Русский"],["SV","Svenska"],["DA","Dansk"],["PT","Português"]
+];
+
+const bar = document.getElementById("lang_bar");
+ALL_20.forEach(([code, name]) => {
+  const b = document.createElement("button");
+  b.className = "lbtn" + (code === "RO" ? " active" : "");
+  b.innerText = code + " • " + name;
+  b.onclick = () => {
+    document.querySelectorAll(".lbtn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    const d = DATA[code] || [
+      `OFFICIAL USER MANUAL (${name.toUpperCase()})`,
+      ...DATA.EN.slice(1)
+    ];
+    document.getElementById("m_title").innerText = "🚛 " + d[0];
+    for(let i=1; i<=6; i++) {
+      document.getElementById("h"+i).innerText = d[i*2-1];
+      document.getElementById("p"+i).innerText = d[i*2];
+    }
+  };
+  bar.appendChild(b);
+});
+bar.children[0].click();
+</script>
+</body>
+</html>

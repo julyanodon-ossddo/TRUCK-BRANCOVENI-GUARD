@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Brancoveni Truck-Guard ADAS Pro (Detectie Treceri Pietoni)
+Exec=/home/i/.local/bin/brancoveni-adas
+Icon=security-high
+Type=Application
+Categories=Science;System;

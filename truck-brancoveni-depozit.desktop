@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=02. Truck Brancoveni Guard - Depozit Master
+Comment=Deschide Depozitul Numerotat si Etichetat
+Exec=xdg-open "/home/i/Desktop/DEPOZIT_MASTER_TRUCK_BRANCOVENI"
+Icon=folder-saved-search
+Terminal=false
+Categories=System;Utility;
