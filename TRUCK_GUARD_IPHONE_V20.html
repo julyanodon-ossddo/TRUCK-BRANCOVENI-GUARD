@@ -1,1 +1,47 @@
 
+<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brâncoveni PRO"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon_ios.svg"><title>Brâncoveni Guard PRO v20 • iOS</title><style>
+:root{--bg:#02040a;--glass:rgba(15,23,42,.78);--brd:rgba(255,255,255,.14);--bl:#0a84ff;--cy:#32ade6;--gr:#30d158;--rd:#ff453a;--or:#ff9f0a;--pu:#bf5af2;--t:#fff;--m:#8e8e93}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+body{background:radial-gradient(circle at top,#0f1e42 0%,var(--bg) 60%);color:var(--t);min-height:100vh;padding-top:env(safe-area-inset-top,12px);padding-bottom:calc(92px + env(safe-area-inset-bottom,12px));transition:.3s}
+body.hud{transform:scaleX(-1)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(6,10,20,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--brd);position:sticky;top:0;z-index:60}
+.vtag{background:linear-gradient(135deg,#ff9f0a,#ff375f);color:#fff;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:800}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--brd)}
+.arr{background:var(--glass);color:var(--bl);border:1px solid var(--brd);padding:9px 15px;border-radius:14px;font-weight:700;font-size:13px}
+.arr:active{transform:scale(.95)}
+.wrap{max-width:520px;margin:0 auto;padding:14px}.scr{display:none}.scr.act{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--brd);border-radius:22px;padding:16px;margin-bottom:13px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.lbl{font-size:11px;text-transform:uppercase;color:var(--m);font-weight:700;margin-bottom:10px;letter-spacing:.7px}
+.vbox{position:relative;width:100%;height:260px;background:#000;border-radius:18px;overflow:hidden;border:2px solid var(--cy)}
+video{width:100%;height:100%;object-fit:cover}
+.lane-l{position:absolute;bottom:0;left:18%;width:3px;height:55%;background:rgba(48,209,88,.75);transform:rotate(22deg);pointer-events:none}
+.lane-r{position:absolute;bottom:0;right:18%;width:3px;height:55%;background:rgba(48,209,88,.75);transform:rotate(-22deg);pointer-events:none}
+.htop{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center}
+.spill{background:rgba(2,4,10,.82);backdrop-filter:blur(10px);border:1.5px solid var(--gr);padding:5px 11px;border-radius:99px;font-weight:800;font-size:11px;color:var(--gr)}
+.sbox{position:absolute;bottom:10px;left:10px;background:rgba(2,4,10,.88);backdrop-filter:blur(10px);border:1.5px solid var(--cy);border-radius:16px;padding:6px 14px;text-align:center}
+.lcirc{position:absolute;bottom:10px;right:10px;width:54px;height:54px;border-radius:50%;background:#fff;border:6px solid #ff3b30;color:#000;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.tile{background:rgba(255,255,255,.05);border:1px solid var(--brd);border-radius:16px;padding:12px 8px;text-align:center;font-weight:700;font-size:12px}
+.btn{width:100%;padding:14px;border-radius:15px;border:none;font-size:14px;font-weight:700;margin-top:8px}.btn:active{transform:scale(.97)}
+.bg{background:var(--gr);color:#032215}.bb{background:var(--bl);color:#fff}.br{background:var(--rd);color:#fff}.bo{background:linear-gradient(135deg,#ff9f0a,#ff375f);color:#fff}.bc{background:rgba(50,173,230,.2);border:1px solid var(--cy);color:var(--cy)}.bp{background:rgba(191,90,242,.22);border:1px solid var(--pu);color:#e5b8ff}
+input,select{width:100%;padding:12px;border-radius:13px;background:rgba(0,0,0,.45);color:#fff;border:1px solid var(--brd);font-size:14px;margin-bottom:8px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(10,15,28,.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:9px 4px calc(9px + env(safe-area-inset-bottom,4px));border-top:1px solid var(--brd);z-index:60}
+.tb{background:none;border:none;color:var(--m);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;flex:1}.tb.act{color:var(--bl)}
+</style></head><body>
+<header><div style="font-weight:800;font-size:15px;display:flex;align-items:center;gap:7px">🛡️ BRÂNCOVENI PRO <span class="vtag">v20 iOS</span></div><div style="color:var(--gr);font-size:11px;font-weight:700">● DOKTORPIX OS</div></header>
+<div class="nav"><button class="arr" onclick="go(ci-1)">◀ Înapoi</button><span id="pl" style="font-size:12px;font-weight:700;color:var(--cy)">1 / 6 • COCKPIT iOS</span><button class="arr" onclick="go(ci+1)">Înainte ▶</button></div>
+<div class="wrap">
+function rec(){if(!st){cam("environment");return}const b=document.getElementById("br");if(!ir){ch=[];const mime=MediaRecorder.isTypeSupported("video/mp4")?"video/mp4":"video/webm";mr=new MediaRecorder(st,{mimeType:mime});mr.ondataavailable=e=>{if(e.data.size>0)ch.push(e.data)};mr.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download="BlackBox_iOS_v20_"+Date.now()+(mime.includes("mp4")?".mp4":".webm");a.click();spk("Video BlackBox salvat în iPhone.")};mr.start();ir=true;b.innerText="⏹ Salvează Video";document.getElementById("rs").innerText="● REC";spk("Înregistrare BlackBox pornită.")}else{mr.stop();ir=false;b.innerText="🔴 BlackBox REC";document.getElementById("rs").innerText="● LIVE"}}
+function fmt(s){return[Math.floor(s/3600),Math.floor((s%3600)/60),s%60].map(v=>String(v).padStart(2,"0")).join(":")}
+function togT(){const b=document.getElementById("tb");if(!tr){tr=true;b.innerText="⏸ Pauză";spk("Tahograf pornit.");ti=setInterval(()=>{if(ts>0){ts--;document.getElementById("tt").innerText=fmt(ts);if(ts===1800)spk("Mai aveți 30 minute de condus.")}},1000)}else{tr=false;clearInterval(ti);b.innerText="▶ Continuă"}}
+function rstT(){clearInterval(ti);tr=false;ts=16200;document.getElementById("tt").innerText="04:30:00";document.getElementById("tb").innerText="▶ Start Condus";spk("Pauză 45 minute efectuată.")}
+function vcmd(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){spk("Folosiți dictarea vocală iOS.");return}const r=new S();r.lang="ro-RO";spk("Vă ascult.");r.onresult=e=>{const c=e.results[0][0].transcript.toLowerCase();if(c.includes("video"))rec();else if(c.includes("sos"))sos();else if(c.includes("tahograf"))spk("Mai aveți "+Math.floor(ts/60)+" minute.");else spk("Comandă: "+c)};r.start()}
+function sos(){spk("Alertă SOS activată!");alert("🆘 URGENȚĂ SOS BRÂNCOVENI v20\nGPS: "+lat.toFixed(5)+", "+lon.toFixed(5)+"\nApelați 112 sau Dispeceratul!")}
+function disp(){spk("Sincronizat cu Doktorpix OS.");alert("📡 Sincronizat cu Doktorpix OS!\nGPS: "+lat.toFixed(4)+", "+lon.toFixed(4))}
+function calcCost(){const km=parseFloat(document.getElementById("ckm").value)||0,c=parseFloat(document.getElementById("ccons").value)||28,p=parseFloat(document.getElementById("cpret").value)||7.5;const litri=(km*c/100).toFixed(1),total=(litri*p).toFixed(2);document.getElementById("cres").innerText="Necesar: "+litri+" L • Cost: "+total;spk("Costul estimat este "+total)}
+function showUE(){const v=document.getElementById("ue-tara").value;document.getElementById("ue-info").innerText=v;spk(v)}
+function expTel(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["Timestamp,Viteza_KMH,Lat,Lon\n"+tlog.join("\n")],{type:"text/csv"}));a.download="Telemetrie_iOS_v20_"+Date.now()+".csv";a.click();spk("Telemetrie exportată.")}
+function expC(){const nr=document.getElementById("cn").value||"CMR-v20",rt=document.getElementById("cr").value||"Rută UE",a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["CMR,Ruta,KM\n"+nr+","+rt+","+td.toFixed(1)],{type:"text/csv"}));a.download=nr+".csv";a.click();spk("CMR exportat.")}
+window.addEventListener("load",()=>{gps();setTimeout(()=>cam("environment"),500)});
+</script></body></html>
